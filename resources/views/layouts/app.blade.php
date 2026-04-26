@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'UREK')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('urek.jpeg') }}">
     
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -127,6 +128,7 @@
     </style>
 </head>
 <body>
+    @if (!request()->routeIs('login') && !request()->routeIs('register'))
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
         <div class="container">
@@ -148,13 +150,44 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('contact') }}">Contact</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="btn btn-primary ms-2" href="{{ route('students.create') }}">S'inscrire</a>
-                    </li>
+                    @auth
+                        <!-- Utilisateur connecté -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="{{ route('students.profile') }}">
+                                    <i class="fas fa-user me-2"></i> Mon profil
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ route('documents.index') }}">
+                                    <i class="fas fa-book me-2"></i> Bibliothèque
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ route('housing.index') }}">
+                                    <i class="fas fa-home me-2"></i> Logement
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i> Déconnexion
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    @else
+                        <!-- Utilisateur non connecté -->
+                        <li class="nav-item">
+                            <a class="btn btn-primary ms-2" href="{{ route('login') }}">S'inscrire</a>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
     </nav>
+    @endif
 
     <!-- Contenu principal -->
     <main>
@@ -172,6 +205,7 @@
         </div>
     </section> -->
 
+    @if (!request()->routeIs('login') && !request()->routeIs('register'))
     <!-- Footer Services -->
     <section class="footer-main">
         <div class="container">
@@ -216,10 +250,12 @@
                     </div>
                     <p class="text-light">Amicale Régionale des Étudiants Kaolackois - Une communauté solidaire pour la réussite académique et sociale.</p>
                     <div class="social-icons mt-4">
-                        <a href="#" class="text-white me-3 fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.facebook.com/share/1XEuwo7jvh/?mibextid=wwXIfr" class="text-white me-3 fs-5"><i class="fab fa-facebook"></i></a>
                         <a href="#" class="text-white me-3 fs-5"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-white me-3 fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/urek4717?igsh=anFrY3RpcWpqdmtw&utm_source=qr" class="text-white me-3 fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="https://whatsapp.com/channel/0029VbCDU6G0lwgigJVSff2n" class="text-white me-3 fs-5"><i class="fab fa-whatsapp"></i></a>
                         <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+                        
                     </div>
                 </div>
                 
@@ -246,8 +282,9 @@
             </div>
         </div>
     </section>
+    @endif
 
-    <!-- Copyright -->
+    <!-- Copyright (always visible) -->
     <section class="footer-copyright">
         <div class="container">
             <p class="mb-0 text-light">&copy; {{ date('Y') }} UREK - Amicale Régionale des Étudiants Kaolackois. Tous droits réservés.</p>

@@ -106,7 +106,7 @@
     <section class="hero">
         <h1>Amicale Régionale des Étudiants Kaolackois</h1>
         <p>Solidarité • Entraide • Réussite</p>
-        <a href="/inscription" class="btn">S'inscrire comme étudiant</a>
+        <a href="{{ route('login') }}" class="btn">S'inscrire comme étudiant</a>
     </section>
     
     <!-- Contenu principal -->

@@ -4,6 +4,9 @@
 
 @section('content')
     <!-- Hero Section (comme clubtdsi.sn) -->
+    @guest
+        <!-- simple hero for guests already shown above -->
+    @endguest
     <section class="hero-section py-5" style="background: linear-gradient(rgba(44, 90, 160, 0.9), rgba(44, 90, 160, 0.8)); color: white;">
         <div class="container">
             <div class="row align-items-center">
@@ -13,18 +16,33 @@
                     <p class="lead mb-5">Une communauté d'entraide, de solidarité et d'excellence pour les étudiants kaolackois à Dakar et dans toute la région.</p>
                     
                     <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <a href="{{ route('students.create') }}" class="btn btn-light btn-lg px-4">
-                            <i class="fas fa-user-plus me-2"></i>S'inscrire
-                        </a>
-                        <a href="#about" class="btn btn-outline-light btn-lg px-4">
-                            <i class="fas fa-play-circle me-2"></i>Découvrir
-                        </a>
+                        @guest
+                            <a href="{{ route('login', ['register' => 1]) }}" class="btn btn-light btn-lg px-4">
+                                <i class="fas fa-user-plus me-2"></i>S'inscrire
+                            </a>
+                            <a href="{{ route('login') }}" class="btn btn-outline-light btn-lg px-4">
+                                <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                            </a>
+                        @endguest
+
+                        @auth
+                            <a href="{{ route('students.profile') }}" class="btn btn-success btn-lg px-4">
+                                <i class="fas fa-user me-2"></i>Mon profil
+                            </a>
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-light btn-lg px-4">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                                </button>
+                            </form>
+                        @endauth
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    @auth
     <!-- Statistiques -->
     <section class="py-5 bg-light">
         <div class="container">
@@ -144,13 +162,22 @@
                     <p class="mb-0">Inscrivez-vous dès maintenant pour bénéficier de tous nos services et faire partie de notre réseau solidaire.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('students.create') }}" class="btn btn-light btn-lg">
-                        <i class="fas fa-user-plus me-2"></i> S'inscrire maintenant
-                    </a>
+                    @guest
+                        <a href="{{ route('login', ['register' => 1]) }}" class="btn btn-light btn-lg">
+                            <i class="fas fa-user-plus me-2"></i> S'inscrire maintenant
+                        </a>
+                    @endguest
+
+                    @auth
+                        <a href="{{ route('students.profile') }}" class="btn btn-light btn-lg">
+                            <i class="fas fa-user me-2"></i> Voir mon profil
+                        </a>
+                    @endauth
                 </div>
             </div>
         </div>
     </section>
+@endauth
 @endsection
 
 @push('styles')

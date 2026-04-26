@@ -37,4 +37,19 @@ class StudentController extends Controller
         return redirect()->route('home')
             ->with('success', 'Inscription réussie ! Bienvenue à l\'UREK.');
     }
+
+    /**
+     * Affiche le profil étudiant pour l'utilisateur connecté
+     */
+    public function profile()
+    {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+
+        $user = auth()->user();
+        $demande = $user->isAdmin() ? null : $user->housingRequest;
+
+        return view('students.profile', compact('user', 'demande'));
+    }
 }

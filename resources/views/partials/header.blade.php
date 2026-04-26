@@ -95,22 +95,39 @@
                     </a>
                 </li>
                 
-                <!-- Bouton inscription -->
-                <li class="nav-item ms-2">
-                    <a href="{{ route('students.create') }}" class="btn btn-primary">
-                        <i class="fas fa-user-plus me-1"></i> S'inscrire
-                    </a>
-                </li>
-                
-                <!-- Admin menu (si connecté) -->
+                <!-- Guest actions -->
+                @guest
+                    <li class="nav-item ms-2">
+                        <a href="{{ route('login', ['register' => 1]) }}" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-1"></i> S'inscrire
+                        </a>
+                    </li>
+                @endguest
+
+                <!-- Authenticated user menu -->
                 @auth
-                    @if(auth()->user()->isAdmin())
-                        <li class="nav-item ms-2">
-                            <a href="{{ route('admin.dashboard') }}" class="btn btn-warning btn-sm">
-                                <i class="fas fa-cog me-1"></i> Admin
-                            </a>
-                        </li>
-                    @endif
+                    <li class="nav-item dropdown ms-2">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i> {{ auth()->user()->name }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if(auth()->user()->isStudent())
+                                <li><a class="dropdown-item" href="{{ route('students.profile') }}">Mon profil</a></li>
+                            @endif
+                            @if(auth()->user()->isAdmin())
+                                <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Admin</a></li>
+                            @endif
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
                 @endauth
             </ul>
         </div>

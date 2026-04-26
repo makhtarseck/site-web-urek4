@@ -14,40 +14,58 @@
     </div>
 </section>
 
-<section class="section-padding">
+<section class="py-5">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 mx-auto">
-                <h2 class="section-title text-center mb-5">Notre Histoire</h2>
-                
-                <div class="timeline">
-                    <div class="timeline-item mb-5">
-                        <div class="timeline-date bg-primary text-white p-3 rounded">
-                            <h4 class="mb-0">2015</h4>
-                        </div>
-                        <div class="timeline-content p-4 bg-light rounded">
-                            <h4>Fondation</h4>
-                            <p>L'UREK est fondée par un groupe d'étudiants kaolackois à l'Université Cheikh Anta Diop de Dakar, avec pour objectif de créer un réseau d'entraide.</p>
+                <h2 class="h3 text-primary mb-4">Qui sommes-nous ?</h2>
+                <p class="mb-3">L'Amicale Régionale des Étudiants Kaolackois (UREK) est une association d'étudiants originaires ou basés à Kaolack qui œuvre pour le bien-être, l'entraide et la réussite académique de ses membres.</p>
+                <p class="mb-3">Fondée sur des principes de solidarité et de fraternité, l'UREK réunit des centaines d'étudiants autour d'objectifs communs : faciliter l'intégration, favoriser l'excellence académique et créer un véritable réseau de soutien.</p>
+
+                <h2 class="h3 text-primary mt-5 mb-4">Notre Mission</h2>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i> <strong>Soutien académique :</strong> Partage de ressources, cours, TD et examens pour faciliter la réussite des étudiants</li>
+                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i> <strong>Aide au logement :</strong> Faciliter l'accès au logement pour les étudiants en difficulté</li>
+                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i> <strong>Entraide et solidarité :</strong> Créer un réseau d'entraide entre étudiants</li>
+                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i> <strong>Événements :</strong> Organiser des événements culturels et sociaux</li>
+                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i> <strong>Représentation :</strong> Défendre les intérêts des étudiants kaolackois</li>
+                </ul>
+
+                <h2 class="h3 text-primary mt-5 mb-4">Nos Valeurs</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-handshake text-primary me-2"></i> Solidarité</h5>
+                                <p class="card-text">L'entraide entre étudiants est au cœur de notre action.</p>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="timeline-item mb-5">
-                        <div class="timeline-date bg-primary text-white p-3 rounded">
-                            <h4 class="mb-0">2018</h4>
-                        </div>
-                        <div class="timeline-content p-4 bg-light rounded">
-                            <h4>Première bibliothèque numérique</h4>
-                            <p>Mise en place de la première version de notre plateforme de partage de documents académiques.</p>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-graduation-cap text-primary me-2"></i> Excellence</h5>
+                                <p class="card-text">Nous encourageons la réussite académique et personnelle.</p>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="timeline-item mb-5">
-                        <div class="timeline-date bg-primary text-white p-3 rounded">
-                            <h4 class="mb-0">2021</h4>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-heart text-primary me-2"></i> Engagement</h5>
+                                <p class="card-text">Nous nous investissons pleinement pour nos membres.</p>
+                            </div>
                         </div>
-                        <div class="timeline-content p-4 bg-light rounded">
-                            <h4>Lancement du site web</h4>
-                            <p>Développement et mise en ligne de la plateforme complète avec toutes les fonctionnalités actuelles.</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-globe text-primary me-2"></i> Inclusivité</h5>
+                                <p class="card-text">Nous accueillons tous les étudiants sans distinction.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                         </div>
                     </div>
                     
